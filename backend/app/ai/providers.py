@@ -136,7 +136,7 @@ class OpenAIProvider(LLMProvider):
             raise ProviderError("OPENAI_API_KEY не задан")
         self.client = OpenAI(
             api_key=settings.openai_api_key,
-            base_url=settings.openai_base_url or None,
+            base_url=settings.openai_base_url or "https://api.openai.com/v1",
             timeout=90,
         )
         self.model = settings.openai_model
