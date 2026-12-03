@@ -1,0 +1,17 @@
+.env
+*.env.local
+__pycache__/
+*.pyc
+.pytest_cache/
+venv/
+.venv/
+backend/uploads/*
+!backend/uploads/.gitkeep
+node_modules/
+frontend/dist/
+frontend/test-results/
+frontend/playwright-report/
+.DS_Store
+.idea/
+.vscode/
+*.tsbuildinfo
