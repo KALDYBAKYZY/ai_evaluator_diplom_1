@@ -8,8 +8,9 @@
 
 | Участник | Роль | Зона ответственности |
 |---|---|---|
-| Жайылған Гүлназ | Full Stack Developer | Backend (API, база данных, миграции, авторизация и роли, CRUD, админка) и Frontend (React-интерфейс, формы, состояния, адаптивность); API-, auth-, frontend- и E2E-тесты; Docker |
-| Бисембаева Айгерим | AI Engineer | Извлечение текста PDF/PPTX, 5 ИИ-агентов (LangGraph), проверка цитат, сервис оценки, unit- и API-тесты ИИ |
+| Узаков Ислам | Backend Developer | FastAPI API, база данных, миграции, авторизация и роли, CRUD, админка, обработка ошибок; API- и auth-тесты; Docker Compose |
+| Жайылған Гүлназ | Frontend Developer | React-интерфейс, формы и валидация, состояния, адаптивность и доступность; frontend- и E2E-тесты; Dockerfile и Nginx для frontend |
+| Бисембаева Айгерим | AI Developer | Извлечение текста PDF/PPTX, 5 ИИ-агентов (LangGraph), проверка цитат, сервис оценки, unit- и API-тесты ИИ |
 
 ---
 
@@ -113,7 +114,7 @@ flowchart LR
 ## 9. Модули системы
 
 ```
-ai-startup-evaluator/
+ai_evaluator_diplom_1/
 ├── backend/
 │   ├── app/
 │   │   ├── api/routes/      эндпоинты (роль контроллеров)
@@ -198,8 +199,8 @@ Swagger UI: **http://localhost:8000/api/docs** (OpenAPI JSON: `/api/openapi.json
 Нужен Docker Desktop.
 
 ```bash
-git clone <ссылка-на-репозиторий>
-cd ai-startup-evaluator
+git clone https://github.com/KALDYBAKYZY/ai_evaluator_diplom_1.git
+cd ai_evaluator_diplom_1
 cp .env.example .env
 docker compose up --build
 ```
@@ -326,7 +327,6 @@ npm run test:e2e                                      # E2E (нужен запу
 
 ## 19. Вклад участников
 
-- **Жайылған Гүлназ (Full Stack):**
-  - Backend: `backend/app/{api,core,middleware,models,schemas,repositories,services}` (кроме `evaluation_service.py` и `routes/evaluations.py`), миграции Alembic, seed, `docker-compose.yml`; тесты `backend/tests/api` (CRUD, фильтры, файлы, авторизация, роли).
-  - Frontend: `frontend/src` — страницы, компоненты, формы и валидация, состояния, адаптивность и доступность; тесты `frontend/src/test`, `frontend/e2e`; Dockerfile и nginx.
+- **Узаков Ислам (Backend):** `backend/app/{api,core,middleware,models,schemas,repositories,services}` (кроме `evaluation_service.py` и `routes/evaluations.py`), миграции Alembic, `seed.py`, `backend/Dockerfile`, `docker-compose.yml`; тесты `backend/tests/api` (кроме `test_evaluations.py`) и `backend/tests/unit/test_security.py`.
+- **Жайылған Гүлназ (Frontend):** `frontend/src` — страницы, компоненты, формы и валидация, состояния, адаптивность и доступность; тесты `frontend/src/test` и `frontend/e2e`; `frontend/Dockerfile` и `nginx.conf`.
 - **Бисембаева Айгерим (AI):** `backend/app/ai` (извлечение текста, рубрика, провайдеры, граф агентов, проверка цитат), `backend/app/services/evaluation_service.py`, `backend/app/api/routes/evaluations.py`; тесты `backend/tests/unit/test_ai_logic.py`, `backend/tests/api/test_evaluations.py`.
