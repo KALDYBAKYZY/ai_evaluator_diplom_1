@@ -1,202 +1,204 @@
 # AI Startup Evaluator
 
-Веб-приложение для **предварительной оценки учебных стартапов** с помощью пяти ИИ-агентов. Итоговую оценку утверждает преподаватель.
+A web application for the **preliminary evaluation of student startups** by five AI agents. The final grade is approved by the instructor.
 
-Финальный проект курса **Full Stack Development**, Narxoz University, 2026.
+Final project for the **Full Stack Development** course, Narxoz University, 2026.
 
-## Команда
+## Team
 
-| Участник | Роль | Зона ответственности |
+| Member | Role | Area of responsibility |
 |---|---|---|
-| Узаков Ислам | Backend Developer | FastAPI API, база данных, миграции, авторизация и роли, CRUD, админка, обработка ошибок; API- и auth-тесты; Docker Compose |
-| Жайылған Гүлназ | Frontend Developer | React-интерфейс, формы и валидация, состояния, адаптивность и доступность; frontend- и E2E-тесты; Dockerfile и Nginx для frontend |
-| Бисембаева Айгерим | AI Developer | Извлечение текста PDF/PPTX, 5 ИИ-агентов (LangGraph), проверка цитат, сервис оценки, unit- и API-тесты ИИ |
+| Islam Uzakov | Backend Developer | FastAPI API, database, migrations, authentication and roles, CRUD, admin panel, error handling; API and auth tests; Docker Compose |
+| Gulnaz Zhaiylgan | Frontend Developer | React UI, forms and validation, UI states, responsiveness and accessibility; frontend and E2E tests; frontend Dockerfile and Nginx |
+| Aigerim Bisembayeva | AI Developer | PDF/PPTX text extraction, 5 AI agents (LangGraph), citation checking, evaluation service, AI unit and API tests |
 
 ---
 
-## 1. Описание проекта
+## 1. Project description
 
-Студент отправляет стартап на задание курса: заполняет анкету и загружает презентацию (PDF или PPTX). Пять ИИ-агентов оценивают его по рубрике. Каждый агент ставит балл от 1 до 5 и подтверждает его цитатой из материалов с номером слайда. Система сама проверяет, что цитата действительно есть в файле. Преподаватель видит отчёт, может изменить баллы и ставит итоговую оценку.
+A student submits a startup to a course assignment: they fill in a questionnaire and upload a pitch deck (PDF or PPTX). Five AI agents evaluate it against a rubric. Each agent gives a score from 1 to 5 and backs it up with a quote from the materials, including the slide number. The system automatically checks that the quote really appears in the file. The instructor sees the report, can adjust the scores, and sets the final grade.
 
-## 2. Проблема и целевые пользователи
+## 2. Problem and target users
 
-**Проблема.** Проверка стартап-проектов занимает много времени. Оценки разных экспертов отличаются, а студенты долго ждут обратную связь.
+**Problem.** Reviewing startup projects takes a lot of time. Different experts give different scores, and students wait a long time for feedback.
 
-**Пользователи:**
-- **студенты** — хотят быстро получить понятный отзыв по своему стартапу;
-- **преподаватели и менторы** — хотят тратить меньше времени на первичную проверку и видеть обоснование баллов;
-- **администратор** — управляет пользователями и доступом.
+**Users:**
+- **students** — want to get clear feedback on their startup quickly;
+- **instructors and mentors** — want to spend less time on the initial review and see the reasoning behind each score;
+- **administrator** — manages users and access.
 
-## 3. Цель и задачи
+## 3. Goal and objectives
 
-**Цель:** создать систему, которая оценивает стартапы по единым критериям и помогает преподавателю принять обоснованное решение.
+**Goal:** build a system that evaluates startups against shared criteria and helps the instructor make a well-grounded decision.
 
-**Задачи:**
-1. Реализовать регистрацию, вход и три роли.
-2. Реализовать курсы, задания и отправку стартапов (полный CRUD).
-3. Реализовать 5 ИИ-агентов с весами из рубрики и обоснованием цитатами.
-4. Проверять цитаты автоматически.
-5. Дать преподавателю возможность утвердить или изменить оценку.
-6. Покрыть систему тестами и запускать её одной командой.
+**Objectives:**
+1. Implement registration, login, and three roles.
+2. Implement courses, assignments, and startup submissions (full CRUD).
+3. Implement 5 AI agents with rubric weights and quote-based justification.
+4. Check quotes automatically.
+5. Let the instructor approve or change the grade.
+6. Cover the system with tests and run it with a single command.
 
-## 4. Требования
+## 4. Requirements
 
-### Функциональные
+### Functional
 
-| ID | Требование | Реализация |
+| ID | Requirement | Implementation |
 |---|---|---|
-| F1 | Регистрация, вход, выход | `/api/auth/*`, JWT, страницы `/login`, `/register` |
-| F2 | Роли и права | Студент, Преподаватель, Администратор |
-| F3 | CRUD главной сущности | Стартап: создание, просмотр, изменение, удаление, замена файла |
-| F4 | Связанные данные | Курс → Задание → Стартап → Оценка → Баллы по критериям; Рецензия |
-| F5 | Поиск, фильтры, сортировка, пагинация | Список стартапов, курсов и пользователей |
-| F6 | Валидация на клиенте и сервере | Zod + React Hook Form; Pydantic + CHECK-ограничения в БД |
-| F7 | Состояния | Загрузка, успех (toast), пусто, ошибки валидации, ошибки API |
-| F8 | Администрирование | Страница пользователей: роли, блокировка, удаление, статистика |
+| F1 | Registration, login, logout | `/api/auth/*`, JWT, `/login` and `/register` pages |
+| F2 | Roles and permissions | Student, Instructor, Administrator |
+| F3 | CRUD for the main entity | Startup: create, view, update, delete, replace file |
+| F4 | Related data | Course → Assignment → Startup → Evaluation → Criterion scores; Review |
+| F5 | Search, filters, sorting, pagination | Startup, course, and user lists |
+| F6 | Client- and server-side validation | Zod + React Hook Form; Pydantic + CHECK constraints in the DB |
+| F7 | UI states | Loading, success (toast), empty, validation errors, API errors |
+| F8 | Administration | Users page: roles, blocking, deletion, statistics |
 
-### Нефункциональные
+### Non-functional
 
-- Адаптивный интерфейс (ПК и телефон), доступность с клавиатуры, подписи у полей.
-- Пароли хранятся только в виде bcrypt-хеша.
-- Единый JSON-формат ответов и ошибок.
-- Оценка ИИ работает в фоне, интерфейс не зависает.
-- Без API-ключа система работает в Mock-режиме.
-- Запуск одной командой через Docker Compose.
+- Responsive UI (desktop and mobile), keyboard accessibility, labels on form fields.
+- Passwords are stored only as bcrypt hashes.
+- A single JSON format for responses and errors.
+- AI evaluation runs in the background, so the UI does not freeze.
+- Without an API key the system runs in Mock mode.
+- Starts with a single command via Docker Compose.
 
-## 5. Роли пользователей
+## 5. User roles
 
-| Действие | Студент | Преподаватель | Админ |
+| Action | Student | Instructor | Admin |
 |---|:-:|:-:|:-:|
-| Смотреть курсы и задания | ✓ | ✓ | ✓ |
-| Создавать и менять курсы и задания | — | свои | все |
-| Отправлять стартап | ✓ | — | ✓ |
-| Видеть стартапы | свои | на своих курсах | все |
-| Запускать оценку ИИ | свои | ✓ | ✓ |
-| Утверждать итоговую оценку | — | на своих курсах | ✓ |
-| Управлять пользователями | — | — | ✓ |
+| View courses and assignments | ✓ | ✓ | ✓ |
+| Create and edit courses and assignments | — | own | all |
+| Submit a startup | ✓ | — | ✓ |
+| View startups | own | in own courses | all |
+| Run AI evaluation | own | ✓ | ✓ |
+| Approve the final grade | — | in own courses | ✓ |
+| Manage users | — | — | ✓ |
 
-## 6. Основные сценарии
+## 6. Main scenarios
 
-1. **Студент:** регистрация → курс → задание → «Отправить стартап» → анкета + файл → «Запустить оценку ИИ» → отчёт с баллами, цитатами и советами.
-2. **Преподаватель:** создаёт курс и задание → открывает «Ждут проверки» → изучает отчёт → меняет баллы по критериям → ставит итоговый балл и комментарий.
-3. **Администратор:** находит пользователя → меняет роль или блокирует → смотрит статистику.
+1. **Student:** sign up → course → assignment → "Submit startup" → questionnaire + file → "Run AI evaluation" → report with scores, quotes, and recommendations.
+2. **Instructor:** creates a course and an assignment → opens "Awaiting review" → studies the report → adjusts criterion scores → sets the final score and a comment.
+3. **Administrator:** finds a user → changes their role or blocks them → views statistics.
 
-## 7. Технологии и почему они выбраны
+## 7. Technologies and why we chose them
 
-| Часть | Технология | Почему |
+| Part | Technology | Why |
 |---|---|---|
-| Frontend | React 18, TypeScript, Vite | Компонентный подход, проверка типов, быстрая сборка |
-| UI | Tailwind CSS 4 | Быстрая адаптивная вёрстка без отдельных CSS-файлов |
-| Данные на клиенте | TanStack Query | Кэш, загрузка, ошибки, обновление данных после CRUD |
-| Формы | React Hook Form + Zod | Клиентская валидация с понятными сообщениями |
-| Backend | Python 3.12, FastAPI | Swagger из коробки, Pydantic-валидация, ИИ-библиотеки на том же языке |
-| ORM и миграции | SQLAlchemy 2, Alembic | Параметризованные запросы (защита от SQL-инъекций), версии схемы |
-| БД | PostgreSQL 16 | Связи, ограничения, индексы, JSON |
-| Авторизация | JWT (PyJWT), bcrypt | Stateless-токены, безопасное хранение паролей |
-| ИИ | LangGraph, OpenAI API | Граф из 5 параллельных агентов и агрегатора |
-| Файлы | pypdf, python-pptx | Извлечение текста по слайдам |
-| Тесты | Pytest, Vitest, Testing Library, Playwright | Unit, API, auth и E2E |
-| Инфраструктура | Docker Compose, Nginx | Запуск всей системы одной командой |
+| Frontend | React 18, TypeScript, Vite | Component-based approach, type checking, fast builds |
+| UI | Tailwind CSS 4 | Fast responsive layout without separate CSS files |
+| Client-side data | TanStack Query | Caching, loading and error states, data refresh after CRUD |
+| Forms | React Hook Form + Zod | Client-side validation with clear messages |
+| Backend | Python 3.12, FastAPI | Swagger out of the box, Pydantic validation, AI libraries in the same language |
+| ORM and migrations | SQLAlchemy 2, Alembic | Parameterized queries (SQL injection protection), schema versioning |
+| Database | PostgreSQL 16 | Relations, constraints, indexes, JSON |
+| Authentication | JWT (PyJWT), bcrypt | Stateless tokens, secure password storage |
+| AI | LangGraph, OpenAI API | A graph of 5 parallel agents and an aggregator |
+| Files | pypdf, python-pptx | Per-slide text extraction |
+| Tests | Pytest, Vitest, Testing Library, Playwright | Unit, API, auth, and E2E |
+| Infrastructure | Docker Compose, Nginx | Runs the whole system with one command |
 
-## 8. Архитектура
+## 8. Architecture
 
-Трёхуровневая архитектура: Frontend → Backend API → PostgreSQL. Подробная диаграмма и поток оценки: [docs/architecture.md](docs/architecture.md).
+Three-tier architecture: Frontend → Backend API → PostgreSQL. Detailed diagram and evaluation flow: [docs/architecture.md](docs/architecture.md).
 
 ```mermaid
 flowchart LR
-    B[Браузер] --> F[React + Nginx :8080]
+    B[Browser] --> F[React + Nginx :8080]
     F -->|REST JSON + JWT| A[FastAPI :8000]
     A --> S[services] --> R[repositories] --> D[(PostgreSQL)]
-    A --> AI[LangGraph: 5 агентов] --> L[[OpenAI / Mock]]
+    A --> AI[LangGraph: 5 agents] --> L[[OpenAI / Mock]]
     A --> U[(uploads)]
 ```
 
-## 9. Модули системы
+## 9. System modules
 
 ```
 ai_evaluator_diplom_1/
 ├── backend/
 │   ├── app/
-│   │   ├── api/routes/      эндпоинты (роль контроллеров)
-│   │   ├── api/deps.py      JWT и проверка ролей
-│   │   ├── middleware/      обработка ошибок, логирование
-│   │   ├── schemas/         валидаторы (Pydantic)
-│   │   ├── services/        бизнес-логика и права доступа
-│   │   ├── repositories/    слой доступа к БД
-│   │   ├── models/          таблицы SQLAlchemy
+│   │   ├── api/routes/      endpoints (controller layer)
+│   │   ├── api/deps.py      JWT and role checks
+│   │   ├── middleware/      error handling, logging
+│   │   ├── schemas/         validators (Pydantic)
+│   │   ├── services/        business logic and access rules
+│   │   ├── repositories/    data access layer
+│   │   ├── models/          SQLAlchemy tables
 │   │   ├── ai/              extractor, agents (LangGraph), citations, providers, rubric
-│   │   ├── core/            настройки, БД, безопасность
-│   │   └── seed.py          тестовые данные
-│   ├── alembic/             миграции
-│   └── tests/               unit/ и api/
+│   │   ├── core/            settings, DB, security
+│   │   └── seed.py          test data
+│   ├── alembic/             migrations
+│   └── tests/               unit/ and api/
 ├── frontend/
 │   ├── src/
-│   │   ├── api/             клиент API (адрес из .env), типы, эндпоинты
-│   │   ├── components/      переиспользуемые UI-компоненты и layout
+│   │   ├── api/             API client (URL from .env), types, endpoints
+│   │   ├── components/      reusable UI components and layout
 │   │   ├── features/        auth, courses, startups, admin
-│   │   ├── pages/           главная, 404
-│   │   └── test/            unit-тесты компонентов
+│   │   ├── pages/           home, 404
+│   │   └── test/            component unit tests
 │   └── e2e/                 Playwright
-├── docs/                    архитектура, ER-диаграмма, пример презентации
+├── docs/                    architecture, ER diagram, sample pitch deck
 └── docker-compose.yml
 ```
 
-**ИИ-модуль (`backend/app/ai`):**
-- `extractor.py` — читает PDF и PPTX и возвращает текст по слайдам;
-- `document.py` — собирает анкету (слайд 0) и слайды в один документ;
-- `rubric.py` — 5 критериев, веса и шкала 1–5;
-- `providers.py` — `OpenAIProvider` и `MockProvider`, строгий JSON и повтор при ошибке;
-- `agents.py` — граф LangGraph: 5 агентов параллельно → проверка цитат → агрегатор;
-- `citations.py` — ищет цитату в тексте и при необходимости исправляет номер слайда.
+**AI module (`backend/app/ai`):**
+- `extractor.py` — reads PDF and PPTX files and returns text per slide;
+- `document.py` — combines the questionnaire (slide 0) and the slides into one document;
+- `rubric.py` — 5 criteria, weights, and the 1–5 scale;
+- `providers.py` — `OpenAIProvider` and `MockProvider`, strict JSON and retry on error;
+- `agents.py` — LangGraph graph: 5 agents in parallel → citation check → aggregator;
+- `citations.py` — looks for the quote in the text and corrects the slide number if needed.
 
-**Защита от prompt injection:** материалы стартапа передаются модели внутри тегов `<materials>` как данные. Модели сказано игнорировать любые команды внутри них. Балл проходит проверку Pydantic (1–5), а итоговое решение всегда за преподавателем.
+**Prompt injection protection:** startup materials are passed to the model inside `<materials>` tags as data. The model is told to ignore any instructions inside them. Scores are validated by Pydantic (1–5), and the final decision always belongs to the instructor.
 
-## 10. ER-диаграмма
+## 10. ER diagram
 
-Полная диаграмма и ограничения: [docs/er-diagram.md](docs/er-diagram.md).
+Full diagram and constraints: [docs/er-diagram.md](docs/er-diagram.md).
 
-Сущности: `users`, `courses`, `assignments`, `startups`, `criteria`, `evaluations`, `criterion_scores`, `mentor_reviews`.
+Entities: `users`, `courses`, `assignments`, `startups`, `criteria`, `evaluations`, `criterion_scores`, `mentor_reviews`.
 
-## 11. API-документация
+## 11. API documentation
 
 Swagger UI: **http://localhost:8000/api/docs** (OpenAPI JSON: `/api/openapi.json`).
 
-| Метод | Путь | Доступ | Описание |
+| Method | Path | Access | Description |
 |---|---|---|---|
-| POST | `/api/auth/register` | все | Регистрация (роль: студент) |
-| POST | `/api/auth/login` | все | Вход, возвращает JWT |
-| POST | `/api/auth/logout` | вход | Выход |
-| GET | `/api/auth/me` | вход | Текущий пользователь |
-| GET | `/api/courses` | вход | Список курсов (`q`, `mine`, `page`, `size`) |
-| POST | `/api/courses` | преподаватель, админ | Создать курс |
-| GET / PATCH / DELETE | `/api/courses/{id}` | вход / владелец | Курс |
-| GET / POST | `/api/courses/{id}/assignments` | вход / владелец | Задания курса |
-| GET / PATCH / DELETE | `/api/assignments/{id}` | вход / владелец | Задание |
-| GET | `/api/startups` | вход | Список (`q`, `status`, `stage`, `course_id`, `assignment_id`, `sort`, `order`, `page`, `size`) |
-| POST | `/api/startups` | студент, админ | Создать (multipart: поля + файл) |
-| GET / PATCH / DELETE | `/api/startups/{id}` | автор, преподаватель курса, админ | Стартап |
-| PUT / GET | `/api/startups/{id}/file` | автор / с доступом | Заменить / скачать файл |
-| POST | `/api/startups/{id}/evaluations` | с доступом | Запустить оценку (202) |
-| GET | `/api/startups/{id}/evaluations/latest` | с доступом | Последняя оценка |
-| GET | `/api/startups/{id}/evaluations` | с доступом | История оценок |
-| GET / PUT | `/api/startups/{id}/review` | с доступом / преподаватель курса | Итоговая оценка |
-| GET | `/api/criteria` | вход | Критерии рубрики |
-| GET | `/api/admin/users` | админ | Пользователи (`q`, `role`, пагинация) |
-| PATCH / DELETE | `/api/admin/users/{id}` | админ | Роль, блокировка, удаление |
-| GET | `/api/admin/stats` | админ | Статистика |
-| GET | `/api/health` | все | Проверка работы |
+| POST | `/api/auth/register` | everyone | Sign up (role: student) |
+| POST | `/api/auth/login` | everyone | Log in, returns a JWT |
+| POST | `/api/auth/logout` | signed in | Log out |
+| GET | `/api/auth/me` | signed in | Current user |
+| GET | `/api/courses` | signed in | Course list (`q`, `mine`, `page`, `size`) |
+| POST | `/api/courses` | instructor, admin | Create a course |
+| GET / PATCH / DELETE | `/api/courses/{id}` | signed in / owner | Course |
+| GET / POST | `/api/courses/{id}/assignments` | signed in / owner | Course assignments |
+| GET / PATCH / DELETE | `/api/assignments/{id}` | signed in / owner | Assignment |
+| GET | `/api/startups` | signed in | List (`q`, `status`, `stage`, `course_id`, `assignment_id`, `sort`, `order`, `page`, `size`) |
+| POST | `/api/startups` | student, admin | Create (multipart: fields + file) |
+| GET / PATCH / DELETE | `/api/startups/{id}` | author, course instructor, admin | Startup |
+| PUT / GET | `/api/startups/{id}/file` | author / with access | Replace / download file |
+| POST | `/api/startups/{id}/evaluations` | with access | Start an evaluation (202) |
+| GET | `/api/startups/{id}/evaluations/latest` | with access | Latest evaluation |
+| GET | `/api/startups/{id}/evaluations` | with access | Evaluation history |
+| GET / PUT | `/api/startups/{id}/review` | with access / course instructor | Final grade |
+| GET | `/api/criteria` | signed in | Rubric criteria |
+| GET | `/api/admin/users` | admin | Users (`q`, `role`, pagination) |
+| PATCH / DELETE | `/api/admin/users/{id}` | admin | Role, blocking, deletion |
+| GET | `/api/admin/stats` | admin | Statistics |
+| GET | `/api/health` | everyone | Health check |
 
-**Формат ошибки (единый для всех):**
+**Error format (the same for all errors):**
 ```json
 { "error": { "code": "validation_error", "message": "Проверьте введённые данные", "details": [{ "field": "email", "label": "Email", "message": "..." }] } }
 ```
-Коды: `200`, `201`, `202`, `204`, `401`, `403`, `404`, `409`, `422`, `500`.
+The API returns user-facing messages in Russian (`message` above means "Please check the data you entered").
 
-## 12. Запуск локально
+Status codes: `200`, `201`, `202`, `204`, `401`, `403`, `404`, `409`, `422`, `500`.
 
-### Вариант A — Docker (рекомендуется)
+## 12. Running locally
 
-Нужен Docker Desktop.
+### Option A — Docker (recommended)
+
+Requires Docker Desktop.
 
 ```bash
 git clone https://github.com/KALDYBAKYZY/ai_evaluator_diplom_1.git
@@ -205,19 +207,19 @@ cp .env.example .env
 docker compose up --build
 ```
 
-Windows PowerShell: вместо `cp` используйте `copy .env.example .env`.
+Windows PowerShell: use `copy .env.example .env` instead of `cp`.
 
-После запуска:
-- приложение: **http://localhost:8080**
+After startup:
+- app: **http://localhost:8080**
 - Swagger: **http://localhost:8000/api/docs**
 
-Миграции и тестовые данные применяются автоматически при старте backend.
+Migrations and test data are applied automatically when the backend starts.
 
-Остановить: `docker compose down`. Удалить данные БД: `docker compose down -v`.
+Stop: `docker compose down`. Delete DB data: `docker compose down -v`.
 
-### Вариант B — без Docker (для разработки)
+### Option B — without Docker (for development)
 
-Нужны Python 3.12+, Node.js 20+, PostgreSQL 16.
+Requires Python 3.12+, Node.js 20+, PostgreSQL 16.
 
 ```bash
 cd backend
@@ -225,7 +227,7 @@ python -m venv venv
 venv\Scripts\activate        # Windows
 source venv/bin/activate     # macOS / Linux
 pip install -r requirements-dev.txt
-cp .env.example .env         # укажите DATABASE_URL
+cp .env.example .env         # set DATABASE_URL
 alembic upgrade head
 python -m app.seed
 uvicorn app.main:app --reload
@@ -237,96 +239,96 @@ npm install
 npm run dev                  # http://localhost:5173
 ```
 
-## 13. Переменные окружения
+## 13. Environment variables
 
-| Переменная | Где | Описание | По умолчанию |
+| Variable | Where | Description | Default |
 |---|---|---|---|
-| `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | `.env` | Доступ к БД | `app` / `app_password` / `startup_evaluator` |
-| `DATABASE_URL` | backend | Строка подключения SQLAlchemy | собирается в compose |
-| `TEST_DATABASE_URL` | backend | БД для тестов | `startup_evaluator_test` |
-| `JWT_SECRET` | `.env` | Секрет подписи токенов | **замените** |
-| `JWT_EXPIRE_MINUTES` | backend | Время жизни токена | `480` |
-| `CORS_ORIGINS` | backend | Разрешённые адреса frontend | `localhost:5173, 8080` |
-| `UPLOAD_DIR` / `MAX_UPLOAD_MB` | backend | Папка файлов и лимит | `uploads` / `10` |
-| `AI_PROVIDER` | `.env` | `mock` или `openai` | `mock` |
-| `OPENAI_API_KEY` | `.env` | Ключ OpenAI (не загружать в GitHub!) | пусто |
-| `OPENAI_MODEL` | `.env` | Название модели | `gpt-4o-mini` |
-| `OPENAI_BASE_URL` | `.env` | Свой адрес совместимого API (необязательно) | пусто |
-| `VITE_API_URL` | frontend | Базовый адрес API | `/api` |
-| `VITE_PROXY_TARGET` | frontend | Адрес backend для `npm run dev` | `http://localhost:8000` |
+| `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | `.env` | Database credentials | `app` / `app_password` / `startup_evaluator` |
+| `DATABASE_URL` | backend | SQLAlchemy connection string | built in compose |
+| `TEST_DATABASE_URL` | backend | Database for tests | `startup_evaluator_test` |
+| `JWT_SECRET` | `.env` | Token signing secret | **change it** |
+| `JWT_EXPIRE_MINUTES` | backend | Token lifetime | `480` |
+| `CORS_ORIGINS` | backend | Allowed frontend origins | `localhost:5173, 8080` |
+| `UPLOAD_DIR` / `MAX_UPLOAD_MB` | backend | Upload folder and size limit | `uploads` / `10` |
+| `AI_PROVIDER` | `.env` | `mock` or `openai` | `mock` |
+| `OPENAI_API_KEY` | `.env` | OpenAI key (never commit it to GitHub!) | empty |
+| `OPENAI_MODEL` | `.env` | Model name | `gpt-4o-mini` |
+| `OPENAI_BASE_URL` | `.env` | Custom URL of a compatible API (optional) | empty |
+| `VITE_API_URL` | frontend | API base URL | `/api` |
+| `VITE_PROXY_TARGET` | frontend | Backend URL for `npm run dev` | `http://localhost:8000` |
 
-Чтобы включить настоящую модель: в `.env` поставьте `AI_PROVIDER=openai`, `OPENAI_API_KEY=...`, `OPENAI_MODEL=...` и перезапустите `docker compose up`.
+To use a real model: set `AI_PROVIDER=openai`, `OPENAI_API_KEY=...`, `OPENAI_MODEL=...` in `.env` and run `docker compose up` again.
 
-## 14. База данных: создание и seed
+## 14. Database: setup and seed
 
 ```bash
 docker compose exec backend alembic upgrade head
 docker compose exec backend python -m app.seed
 ```
 
-Seed создаёт 4 пользователя, 2 курса, 2 задания, 5 критериев и 3 синтетических стартапа (один уже оценён). Повторный запуск ничего не дублирует.
+The seed creates 4 users, 2 courses, 2 assignments, 5 criteria, and 3 synthetic startups (one already evaluated). Running it again does not create duplicates.
 
-Новая миграция после изменения моделей:
+New migration after changing models:
 ```bash
-docker compose exec backend alembic revision --autogenerate -m "описание"
+docker compose exec backend alembic revision --autogenerate -m "description"
 ```
 
-## 15. Тесты
+## 15. Tests
 
 ```bash
-docker compose exec backend pytest                    # все backend-тесты
+docker compose exec backend pytest                    # all backend tests
 docker compose exec backend pytest -m unit            # unit
-docker compose exec backend pytest -m api             # интеграционные / API
-docker compose exec backend pytest -m auth            # авторизация и права
+docker compose exec backend pytest -m api             # integration / API
+docker compose exec backend pytest -m auth            # authentication and permissions
 
 cd frontend
 npm install
-npm test                                              # unit-тесты компонентов (Vitest)
+npm test                                              # component unit tests (Vitest)
 npx playwright install chromium
-npm run test:e2e                                      # E2E (нужен запущенный docker compose)
+npm run test:e2e                                      # E2E (requires docker compose to be running)
 ```
 
-**Результаты последнего прогона:**
+**Latest run results:**
 
-| Набор | Тестов | Результат |
+| Suite | Tests | Result |
 |---|---|---|
-| Backend unit (ИИ-логика, безопасность) | 14 | ✓ |
-| Backend API + БД (CRUD, фильтры, файлы, оценка, рецензия) | 18 | ✓ |
-| Backend auth (регистрация, вход, блокировка, роли) | 9 | ✓ |
-| Frontend unit (валидация, компоненты) | 11 | ✓ |
-| E2E Playwright (ПК + телефон): студент → ИИ → преподаватель; запрет доступа | 4 | ✓ |
+| Backend unit (AI logic, security) | 14 | ✓ |
+| Backend API + DB (CRUD, filters, files, evaluation, review) | 18 | ✓ |
+| Backend auth (sign-up, login, blocking, roles) | 9 | ✓ |
+| Frontend unit (validation, components) | 11 | ✓ |
+| E2E Playwright (desktop + mobile): student → AI → instructor; access denial | 4 | ✓ |
 
-## 16. Адрес системы
+## 16. System URL
 
-Система разворачивается локально: **http://localhost:8080** (frontend) и **http://localhost:8000/api/docs** (API).
+The system is deployed locally: **http://localhost:8080** (frontend) and **http://localhost:8000/api/docs** (API).
 
-## 17. Тестовые аккаунты
+## 17. Test accounts
 
-| Роль | Email | Пароль |
+| Role | Email | Password |
 |---|---|---|
-| Администратор | admin@demo.kz | Admin12345 |
-| Преподаватель | mentor@demo.kz | Mentor12345 |
-| Студент | student@demo.kz | Student12345 |
-| Студент 2 | student2@demo.kz | Student12345 |
+| Administrator | admin@demo.kz | Admin12345 |
+| Instructor | mentor@demo.kz | Mentor12345 |
+| Student | student@demo.kz | Student12345 |
+| Student 2 | student2@demo.kz | Student12345 |
 
-На странице входа есть кнопки, которые подставляют эти данные. Пример презентации для загрузки: [docs/sample/GreenBox_pitch.pptx](docs/sample/GreenBox_pitch.pptx).
+The login page has buttons that fill in these credentials. Sample pitch deck for upload: [docs/sample/GreenBox_pitch.pptx](docs/sample/GreenBox_pitch.pptx).
 
-## 18. Ограничения и планы
+## 18. Limitations and plans
 
-**Ограничения сейчас:**
-- Mock-режим оценивает по ключевым словам. Это запасной вариант для тестов и демо, а не замена модели.
-- Используются только синтетические кейсы. Реальные работы студентов — только после разрешений.
-- Оценка запускается в фоновой задаче FastAPI. Для большой нагрузки нужна очередь (Celery / RQ).
-- Сканы PDF без текстового слоя не читаются (нет OCR).
+**Current limitations:**
+- Mock mode scores by keywords. It is a fallback for tests and demos, not a replacement for the model.
+- Only synthetic cases are used. Real student work will be used only after permission is obtained.
+- Evaluation runs as a FastAPI background task. A high load would require a queue (Celery / RQ).
+- Scanned PDFs without a text layer cannot be read (no OCR).
 
-**Планы:**
-- Виртуальный инвестор-ментор: питч 5 мин → вопросы 2–3 мин → обратная связь, таймер в приложении.
-- Режим baseline (один ИИ-ассистент) для сравнения с мультиагентной системой на одинаковых кейсах.
-- Мониторинг целей стартап-команд: цель → подтверждение → комментарий наставника.
-- Интеграция с Canvas через LTI 1.3 на тестовом стенде.
+**Plans:**
+- Virtual investor-mentor: 5-minute pitch → 2–3 minutes of questions → feedback, with an in-app timer.
+- Baseline mode (a single AI assistant) to compare with the multi-agent system on the same cases.
+- Startup team goal tracking: goal → confirmation → mentor comment.
+- Canvas integration via LTI 1.3 on a test environment.
 
-## 19. Вклад участников
+## 19. Contributions
 
-- **Узаков Ислам (Backend):** `backend/app/{api,core,middleware,models,schemas,repositories,services}` (кроме `evaluation_service.py` и `routes/evaluations.py`), миграции Alembic, `seed.py`, `backend/Dockerfile`, `docker-compose.yml`; тесты `backend/tests/api` (кроме `test_evaluations.py`) и `backend/tests/unit/test_security.py`.
-- **Жайылған Гүлназ (Frontend):** `frontend/src` — страницы, компоненты, формы и валидация, состояния, адаптивность и доступность; тесты `frontend/src/test` и `frontend/e2e`; `frontend/Dockerfile` и `nginx.conf`.
-- **Бисембаева Айгерим (AI):** `backend/app/ai` (извлечение текста, рубрика, провайдеры, граф агентов, проверка цитат), `backend/app/services/evaluation_service.py`, `backend/app/api/routes/evaluations.py`; тесты `backend/tests/unit/test_ai_logic.py`, `backend/tests/api/test_evaluations.py`.
+- **Islam Uzakov (Backend):** `backend/app/{api,core,middleware,models,schemas,repositories,services}` (except `evaluation_service.py` and `routes/evaluations.py`), Alembic migrations, `seed.py`, `backend/Dockerfile`, `docker-compose.yml`; tests in `backend/tests/api` (except `test_evaluations.py`) and `backend/tests/unit/test_security.py`.
+- **Gulnaz Zhaiylgan (Frontend):** `frontend/src` — pages, components, forms and validation, UI states, responsiveness and accessibility; tests in `frontend/src/test` and `frontend/e2e`; `frontend/Dockerfile` and `nginx.conf`.
+- **Aigerim Bisembayeva (AI):** `backend/app/ai` (text extraction, rubric, providers, agent graph, citation checking), `backend/app/services/evaluation_service.py`, `backend/app/api/routes/evaluations.py`; tests in `backend/tests/unit/test_ai_logic.py` and `backend/tests/api/test_evaluations.py`.
